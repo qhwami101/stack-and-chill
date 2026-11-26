@@ -1,0 +1,23 @@
+# docker compose up -d   (reads secrets from ./.env, which you create from .env.example and never commit)
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      STACKCHILL_TRUST_PROXY: "1"          # exactly one proxy (Caddy below) in front of the app
+    volumes:
+      - app-data:/var/lib/stackchill       # database + uploads: back this up
+    expose: ["5173"]                       # not published to the internet; only Caddy can reach it
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data                   # certificates
+volumes:
+  app-data:
+  caddy-data:

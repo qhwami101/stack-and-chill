@@ -1,0 +1,34 @@
+{
+  "name": "stack-and-chill",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stack & Chill: a social network for the global tech community (working name, configurable).",
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "dev": "tsx scripts/build.ts --watch & tsx server/index.ts",
+    "start": "tsx server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "seed": "tsx scripts/seed.ts",
+    "create-admin": "tsx scripts/create-admin.ts",
+    "reset-mfa": "tsx scripts/reset-mfa.ts",
+    "backup": "tsx scripts/backup.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "zod": "^3.25.76",
+    "ws": "^8.21.3",
+    "sharp": "^0.35.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.12",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

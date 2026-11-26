@@ -1,0 +1,232 @@
+/* Stack & Chill design tokens. Every component reads from these; nothing hardcodes colour, spacing or motion. */
+
+:root {
+  /* Type */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --fs-caption: 0.75rem;
+  --fs-footnote: 0.8125rem;
+  --fs-body: 0.9375rem;
+  --fs-callout: 1rem;
+  --fs-title3: 1.1875rem;
+  --fs-title2: 1.4375rem;
+  --fs-title1: 1.875rem;
+  --fs-hero: 2.5rem;
+  --lh-tight: 1.2;
+  --lh-body: 1.5;
+
+  /* Spacing: 4pt grid */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 2.5rem;
+  --s-12: 3rem;
+
+  /* Radii */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  /* Blur */
+  --blur-sm: 12px;
+  --blur-md: 24px;
+  --blur-lg: 40px;
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 380ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layout */
+  --tabbar-h: 64px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --touch: 44px;
+}
+
+/* ---------- Light ---------- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f3f0;
+  --surface: #ffffff;
+  --surface-2: #f0efeb;
+  --surface-3: #e7e5e0;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.88);
+  --text: #16161a;
+  --text-2: #4a4a55;
+  --text-3: #6b6b78; /* 5.1:1 on --bg */
+  --line: rgba(22, 22, 26, 0.09);
+  --line-strong: rgba(22, 22, 26, 0.18);
+  --shadow-1: 0 1px 2px rgba(20, 20, 30, 0.06);
+  --shadow-2: 0 8px 24px -8px rgba(20, 20, 30, 0.16), 0 2px 6px rgba(20, 20, 30, 0.06);
+  --shadow-3: 0 24px 60px -12px rgba(20, 20, 30, 0.28);
+  --code-bg: #fbfaf8;
+  --code-fg: #24242b;
+  --tok-kw: #7c3aed;
+  --tok-str: #0f766e;
+  --tok-num: #b45309;
+  --tok-com: #6b6b78;
+  --tok-fn: #1d4ed8;
+  --tok-ty: #be185d;
+  --good: #15803d;
+  --warn: #a16207;
+  --bad: #be123c;
+  --info: #1d4ed8;
+  --good-soft: rgba(21, 128, 61, 0.12);
+  --warn-soft: rgba(161, 98, 7, 0.14);
+  --bad-soft: rgba(190, 18, 60, 0.12);
+  --info-soft: rgba(29, 78, 216, 0.1);
+}
+
+/* ---------- Dark ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0e;
+  --surface: #131317;
+  --surface-2: #1b1b21;
+  --surface-3: #26262e;
+  --glass: rgba(24, 24, 30, 0.66);
+  --glass-strong: rgba(24, 24, 30, 0.88);
+  --text: #f3f3f6;
+  --text-2: #c2c2cc;
+  --text-3: #9393a1; /* 6.3:1 on --bg */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-3: 0 30px 80px -12px rgba(0, 0, 0, 0.85);
+  --code-bg: #0f0f13;
+  --code-fg: #e4e4ea;
+  --tok-kw: #c4a8ff;
+  --tok-str: #7ee0c8;
+  --tok-num: #ffc27a;
+  --tok-com: #8d8d9b;
+  --tok-fn: #8cb4ff;
+  --tok-ty: #ff9cc9;
+  --good: #5fd48b;
+  --warn: #f1c25b;
+  --bad: #ff7d9b;
+  --info: #8cb4ff;
+  --good-soft: rgba(95, 212, 139, 0.14);
+  --warn-soft: rgba(241, 194, 91, 0.14);
+  --bad-soft: rgba(255, 125, 155, 0.14);
+  --info-soft: rgba(140, 180, 255, 0.14);
+}
+
+/* "System" theme: JS sets data-theme="system"; this mirrors dark when the OS prefers it. */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --bg: #0b0b0e;
+    --surface: #131317;
+    --surface-2: #1b1b21;
+    --surface-3: #26262e;
+    --glass: rgba(24, 24, 30, 0.66);
+    --glass-strong: rgba(24, 24, 30, 0.88);
+    --text: #f3f3f6;
+    --text-2: #c2c2cc;
+    --text-3: #9393a1;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-2: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --shadow-3: 0 30px 80px -12px rgba(0, 0, 0, 0.85);
+    --code-bg: #0f0f13;
+    --code-fg: #e4e4ea;
+    --tok-kw: #c4a8ff;
+    --tok-str: #7ee0c8;
+    --tok-num: #ffc27a;
+    --tok-com: #8d8d9b;
+    --tok-fn: #8cb4ff;
+    --tok-ty: #ff9cc9;
+    --good: #5fd48b;
+    --warn: #f1c25b;
+    --bad: #ff7d9b;
+    --info: #8cb4ff;
+    --good-soft: rgba(95, 212, 139, 0.14);
+    --warn-soft: rgba(241, 194, 91, 0.14);
+    --bad-soft: rgba(255, 125, 155, 0.14);
+    --info-soft: rgba(140, 180, 255, 0.14);
+  }
+}
+
+/* ---------- Accents (white-on-accent >= 4.5:1; --accent-text is for text on --bg/--surface) ---------- */
+:root,
+:root[data-accent="indigo"] { --accent: #4f46e5; --accent-fg: #ffffff; --accent-text: #4338ca; --accent-soft: rgba(79, 70, 229, 0.12); }
+:root[data-accent="teal"]   { --accent: #0f766e; --accent-fg: #ffffff; --accent-text: #0f766e; --accent-soft: rgba(15, 118, 110, 0.13); }
+:root[data-accent="rose"]   { --accent: #be123c; --accent-fg: #ffffff; --accent-text: #be123c; --accent-soft: rgba(190, 18, 60, 0.11); }
+:root[data-accent="amber"]  { --accent: #b45309; --accent-fg: #ffffff; --accent-text: #92400e; --accent-soft: rgba(180, 83, 9, 0.13); }
+:root[data-accent="green"]  { --accent: #15803d; --accent-fg: #ffffff; --accent-text: #15803d; --accent-soft: rgba(21, 128, 61, 0.12); }
+
+:root[data-theme="dark"][data-accent="indigo"], :root[data-theme="dark"]:not([data-accent]) { --accent: #6366f1; --accent-text: #a5b4fc; --accent-soft: rgba(129, 140, 248, 0.16); }
+:root[data-theme="dark"][data-accent="teal"]   { --accent: #0d9488; --accent-text: #5eead4; --accent-soft: rgba(45, 212, 191, 0.14); }
+:root[data-theme="dark"][data-accent="rose"]   { --accent: #e11d48; --accent-text: #fda4af; --accent-soft: rgba(251, 113, 133, 0.15); }
+:root[data-theme="dark"][data-accent="amber"]  { --accent: #d97706; --accent-text: #fcd34d; --accent-soft: rgba(251, 191, 36, 0.14); --accent-fg: #1a1203; }
+:root[data-theme="dark"][data-accent="green"]  { --accent: #16a34a; --accent-text: #86efac; --accent-soft: rgba(74, 222, 128, 0.14); }
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"][data-accent="indigo"], :root[data-theme="system"]:not([data-accent]) { --accent: #6366f1; --accent-text: #a5b4fc; --accent-soft: rgba(129, 140, 248, 0.16); }
+  :root[data-theme="system"][data-accent="teal"]  { --accent: #0d9488; --accent-text: #5eead4; --accent-soft: rgba(45, 212, 191, 0.14); }
+  :root[data-theme="system"][data-accent="rose"]  { --accent: #e11d48; --accent-text: #fda4af; --accent-soft: rgba(251, 113, 133, 0.15); }
+  :root[data-theme="system"][data-accent="amber"] { --accent: #d97706; --accent-text: #fcd34d; --accent-soft: rgba(251, 191, 36, 0.14); --accent-fg: #1a1203; }
+  :root[data-theme="system"][data-accent="green"] { --accent: #16a34a; --accent-text: #86efac; --accent-soft: rgba(74, 222, 128, 0.14); }
+}
+
+/* Reduced motion: collapse all durations; components must not rely on animation to convey state. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0.01ms; --dur-base: 0.01ms; --dur-slow: 0.01ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Liquid glass (one recipe, used by every translucent surface) ---------- */
+:root, :root[data-theme="light"] {
+  --lg-fill: rgba(255, 255, 255, 0.40);          /* large surfaces: panels, feed, sheets, bars. Lighter than before so the colour behind shows through */
+  --lg-fill-ctl: rgba(255, 255, 255, 0.34);      /* small controls: chips, inputs, secondary buttons */
+  --lg-sheen: radial-gradient(130% 100% at 0% 0%, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0) 46%), radial-gradient(110% 90% at 100% 100%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 52%);
+  --lg-edge: rgba(255, 255, 255, 0.85);          /* specular rim */
+  --lg-edge-dim: rgba(22, 22, 26, 0.07);         /* outer hairline so edges read on light backgrounds */
+  --lg-shadow: 0 10px 32px -12px rgba(30, 30, 70, 0.22), 0 1px 3px rgba(30, 30, 70, 0.06);
+  --lg-filter: blur(26px) saturate(1.9) brightness(1.06);
+  --lg-ambient-1: rgba(99, 102, 241, 0.38);
+  --lg-ambient-2: rgba(45, 212, 191, 0.30);
+  --lg-ambient-3: rgba(244, 114, 182, 0.28);
+  --lg-ambient-4: rgba(251, 191, 36, 0.20);
+  --lg-glow: inset 0 0 22px rgba(255, 255, 255, 0.32);
+}
+:root[data-theme="dark"] {
+  --lg-fill: rgba(34, 34, 48, 0.42);
+  --lg-fill-ctl: rgba(255, 255, 255, 0.09);
+  --lg-sheen: radial-gradient(130% 100% at 0% 0%, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0) 46%), radial-gradient(110% 90% at 100% 100%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 52%);
+  --lg-edge: rgba(255, 255, 255, 0.28);
+  --lg-glow: inset 0 0 22px rgba(255, 255, 255, 0.06);
+  --lg-edge-dim: rgba(0, 0, 0, 0.5);
+  --lg-shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --lg-filter: blur(28px) saturate(1.7) brightness(1.04);
+  --lg-ambient-1: rgba(99, 102, 241, 0.46);
+  --lg-ambient-2: rgba(45, 212, 191, 0.22);
+  --lg-ambient-3: rgba(244, 114, 182, 0.22);
+  --lg-ambient-4: rgba(251, 191, 36, 0.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --lg-fill: rgba(34, 34, 48, 0.42); --lg-fill-ctl: rgba(255, 255, 255, 0.09);
+    --lg-sheen: radial-gradient(130% 100% at 0% 0%, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0) 46%), radial-gradient(110% 90% at 100% 100%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 52%);
+    --lg-edge: rgba(255, 255, 255, 0.28); --lg-edge-dim: rgba(0, 0, 0, 0.5); --lg-glow: inset 0 0 22px rgba(255, 255, 255, 0.06);
+    --lg-shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.4);
+    --lg-filter: blur(28px) saturate(1.7) brightness(1.04);
+    --lg-ambient-1: rgba(99, 102, 241, 0.46); --lg-ambient-2: rgba(45, 212, 191, 0.22); --lg-ambient-3: rgba(244, 114, 182, 0.22); --lg-ambient-4: rgba(251, 191, 36, 0.10);
+  }
+}

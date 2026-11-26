@@ -1,0 +1,6 @@
+# Replace the domain. Caddy gets and renews a free HTTPS certificate automatically (ports 80 and 443 must reach this machine).
+your-domain.example {
+	encode zstd gzip
+	reverse_proxy app:5173
+	# WebSocket (/ws) is proxied automatically by reverse_proxy.
+}

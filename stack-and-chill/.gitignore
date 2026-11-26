@@ -1,0 +1,31 @@
+# Dependencies and build caches
+node_modules/
+.npm/
+*.tsbuildinfo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data: SQLite databases, uploads, backups, outbox, audit key
+/data/
+/instance/
+*.db
+*.db-shm
+*.db-wal
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Test and coverage output
+coverage/
+.nyc_output/
+
+# Temporary files
+.tmp/
+.temp/
