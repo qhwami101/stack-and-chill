@@ -52,7 +52,7 @@ Copy the new code over, then `docker compose up -d --build`. Database migrations
 
 ## What this does NOT cover (be honest with yourself before launch)
 - **E-mail deliverability:** set SPF, DKIM and DMARC DNS records with your mail provider, or messages go to spam.
-- **A fresh `npm install` has never been run by the author on another machine** (the build environment had no registry access). Run the build once and fix anything it reports; then commit the generated `package-lock.json` and switch the Dockerfile to `npm ci`.
+- **Image build:** the container uses the committed lockfile with `npm ci`, and runs the frontend build and TypeScript check before creating the runtime image. Validate the Docker build on the target host before inviting users.
 - **Single server, SQLite.** Fine for a community starting out; moving to Postgres/object storage for scale is not built.
 - **Push notifications** need HTTPS (provided by Caddy). iPhone/iPad only deliver them to the installed home-screen app (iOS 16.4+).
 - **Legal pages** (terms, privacy policy, a way to receive abuse reports and law-enforcement requests) are yours to write.

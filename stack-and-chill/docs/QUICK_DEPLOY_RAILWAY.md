@@ -15,7 +15,7 @@ This repository is a Node.js/React application with a Node HTTP server and SQLit
 From the project root:
 
 ```bash
-npm install
+npm ci
 npm run check
 npm run build
 git init
@@ -28,7 +28,7 @@ git push -u origin main
 
 Do not commit `.env`, `data/`, database files, uploaded user content, backups, or audit keys. The `.gitignore` in this repository excludes them.
 
-The current environment could not reach the npm registry, so `package-lock.json` was not generated here and the build/test commands have not been independently rerun after extraction. Run the commands above on a machine with npm registry access. Commit the generated `package-lock.json` after confirming installation.
+The repository includes a committed lockfile. If a build fails on the host, inspect its complete build logs before deploying or inviting users.
 
 ## 2. Create a Railway project
 

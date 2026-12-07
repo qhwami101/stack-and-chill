@@ -33,7 +33,7 @@ npm test
 npm run check
 ```
 
-`npm run build` bundles the frontend into `public/`. Commit `package-lock.json` after running `npm install` successfully so deployments can use reproducible dependency versions.
+`npm run build` bundles the frontend into `public/`. `package-lock.json` is committed; use `npm ci` for a reproducible install.
 
 ## First administrator
 

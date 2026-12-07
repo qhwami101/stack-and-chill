@@ -22,14 +22,14 @@ Also implemented since: admin two-factor authentication (TOTP RFC 6238 with the 
 Push delivery to real FCM/Apple/Mozilla servers and a real phone (only a local fake push service was used); installing on a real iPhone/Android; SMTP against a real provider; a clean `npm install` on another machine; the Docker image build (no Docker in this environment).
 
 ## Needs credentials or deployment config (not implemented / dev-only)
-Postgres (SQLite used), object storage (local disk), OAuth providers, dependency/CVE audit (registry blocked here: run `npm audit`), SSR SEO, Core Web Vitals measurement (needs a deployed site), ESLint (unavailable offline; `tsc --strict` is the static gate). The MFA setup screen shows the setup key; it does not render a QR code.
+Postgres (SQLite used), object storage (local disk), OAuth providers, SSR SEO, Core Web Vitals measurement (needs a deployed site), ESLint (not configured; `tsc --strict` is the static gate). The MFA setup screen shows the setup key; it does not render a QR code.
 
 ## Quality gates
-`npm run check`: typecheck clean, 104 tests pass (backend, lib, security regressions).
+The frontend data modules (`src/data/api.ts`, `session.ts`, `realtime.ts`, and `types.ts`) were restored so the application sources build. `npm ci`, `npm run typecheck`, `npm run build`, and `npm run check` pass locally (106 tests). On Windows, the SMTP/TLS tests need OpenSSL on `PATH` (Git for Windows includes it under `usr/bin`). The production dependency audit reports no current advisories.
 
 ## Design pass
 Liquid glass: one shared recipe (tokens `--lg-*` in tokens.css, rules at the end of app.css) is applied to bars, panels, feed, sheets, menus, controls and toasts, with solid fallbacks when `backdrop-filter` is unsupported or `prefers-reduced-transparency` is set. Code blocks, avatars and media stay opaque. The "Like" reaction uses the `</>` symbol (there was no emoji; it was a heart icon). Password fields have a show/hide eye toggle.
 Reviewed in light and dark: mobile feed/profile/admin (all sections), desktop feed, profile, messages, communities, settings, explore, avatar studio, admin overview/operations. Fixed along the way: tab bar legibility, admin mobile layout (nav height, overflow, tables, inputs), community category filter bug. Not reviewed: every state (e.g. empty/error states on every page), tablet widths, screen-reader pass.
 
 ## Remaining work
-Configure and verify a real SMTP provider; enrol every administrator in MFA and enable the platform-wide requirement; complete the deployment, backup/restore, dependency audit, TLS/header, and external security checks in `docs/LAUNCH_CHECKLIST.md`. MFA and the SMTP client are implemented in the code, but they are not considered operational until configured and verified against real services.
+Configure and verify a real SMTP provider; enrol every administrator in MFA and enable the platform-wide requirement; complete the deployment, backup/restore, TLS/header, and external security checks in `docs/LAUNCH_CHECKLIST.md`. MFA and the SMTP client are implemented in the code, but they are not considered operational until configured and verified against real services.

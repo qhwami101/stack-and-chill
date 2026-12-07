@@ -23,8 +23,8 @@ export function App() {
   useLocale();
   const path = useLocation();
   const m = matchRoute(path);
-  const { status, me } = useSession();
-  useEffect(() => { void loadSession(); }, []);
+  const { status, me, error } = useSession();
+  useEffect(() => { void loadSession().catch(() => undefined); }, []);
   useEffect(() => {
     document.title = m.name === "admin" ? "Stack & Chill admin" : `${TITLES[m.name] ?? "Stack & Chill"} · Stack & Chill`;
     // Move focus to the new view so keyboard and screen-reader users land at the top of the content.
@@ -35,6 +35,7 @@ export function App() {
   if (m.name === "verify") return <VerifyPage />;
   if (m.name === "reset") return <ResetPage />;
   if (status === "loading") return <div className="auth"><p className="muted" role="status">Loading…</p></div>;
+  if (status === "error") return <div className="auth"><Empty title="Couldn't connect to Stack & Chill" hint={error ?? "Check your connection and try again."} action={<Button variant="primary" onClick={() => { void loadSession().catch(() => undefined); }}>Try again</Button>} /></div>;
   if (status === "anon") return <AuthPage />;
   if (me && (!me.techName || !me.onboardingDone)) return <Onboarding />;
   if (m.name === "admin") return <AdminLoader section={m.params.section ?? "overview"} />;
