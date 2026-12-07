@@ -32,11 +32,12 @@ The repository includes a committed lockfile. If a build fails on the host, insp
 
 ## 2. Create a Railway project
 
-1. Sign in at https://railway.com/.
-2. Create a new project and deploy from the GitHub repository.
-3. Select the repository root (the folder containing `Dockerfile`). Railway uses the included `railway.toml` and Dockerfile.
-4. Add a Volume to the application service and mount it at `/var/lib/stackchill`.
-5. Generate a public domain in the service's Networking settings.
+1. Sign in at https://railway.com/ and create an **Empty Project** with an **Empty Service**.
+2. In the service's Settings, set **Root Directory** to `/stack-and-chill`. The GitHub repository stores the application in this subdirectory; deploying from the repository root will not use this app's Dockerfile.
+3. Set the Railway config file path to `/stack-and-chill/railway.toml`. Railway config-file paths are relative to the repository root and do not inherit the service's Root Directory.
+4. Connect the service to the `qhwami101/stack-and-chill` GitHub repository and deploy the `main` branch.
+5. Add a Volume to the application service and mount it at `/var/lib/stackchill`.
+6. Generate a public domain in the service's Networking settings.
 
 ## 3. Configure variables
 
